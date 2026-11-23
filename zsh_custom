@@ -124,6 +124,7 @@ alias droid='scrcpy'
 alias brave='/Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser'
 alias openb='open -na "Brave Browser" --args'
 alias mcp_chrome='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --user-data-dir="/tmp/chrome_dev_profile"'
+alias oo='orca'
 alias maestro='/Applications/Keyboard\ Maestro.app/Contents/MacOS/keyboardmaestro'
 alias bundle='nocorrect bundle'
 alias cic='set completion-ignore-case On'   # make tab-completion case-insensitive
@@ -406,15 +407,6 @@ function m4amp3 () { ffmpeg -i "$1" -codec:v copy -codec:a libmp3lame -q:a 2 "${
 # ══════════════════════════════════════════════════════════
 function mkcd() { mkdir -p "$@" && cd "$_"; }
 function trash () { command mv "$@" ~/.Trash ; }
-
-# open file/dir (or cwd if no arg)
-function oo() {
-  if [ -z "$1" ]; then
-    open .
-  else
-    open "$1"
-  fi
-}
 
 # set a file's creation date — setdate "MM/DD/YYYY HH:MM:SS" "filename"
 setdate() {
