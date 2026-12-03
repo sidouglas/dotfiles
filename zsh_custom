@@ -374,7 +374,7 @@ precmd_functions=(_git_pr_prompt ${precmd_functions:#_git_pr_prompt})
 alias brew_outdated="brew outdated --cask --greedy"
 alias brew_permissions="sudo chown -R $(whoami) $(brew --prefix)/*"
 alias brew_upgrade_casks='for cask in $(brew outdated --cask --greedy); do brew upgrade --cask "$cask"; done'
-alias brewdump="mkdir -p $HOMEBREW_DIR && cd $HOMEBREW_DIR && brew bundle dump --force --describe && bat Brewfile"
+alias brewdump="mkdir -p $HOMEBREW_DIR && cd $HOMEBREW_DIR && brew bundle dump --force && bat Brewfile"
 
 # ══════════════════════════════════════════════════════════
 # Laravel / Sail
