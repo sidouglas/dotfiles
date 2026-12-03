@@ -1,4 +1,5 @@
 {
+  "cli_default_open_behavior": "existing_window",
   "search": {
     "include_ignored": true
   },
@@ -29,7 +30,11 @@
   "session": {
     "trust_all_worktrees": true
   },
-  "icon_theme": "Zed (Default)",
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "which_key": {
     "enabled": true
   },
@@ -39,7 +44,7 @@
     }
   },
   "git_panel": {
-    "dock": "left"
+    "dock": "right"
   },
   "prettier": {
     "allowed": true
@@ -53,7 +58,7 @@
   },
   "git": {
     "inline_blame": {
-      "enabled": false,
+      "enabled": true,
       "show_commit_summary": true
     }
   },
@@ -163,9 +168,9 @@
     }
   },
   "theme": {
-    "dark": "Ayu Dark",
+    "mode": "dark",
     "light": "One Light",
-    "mode": "dark"
+    "dark": "One Dark"
   },
   "toolbar": {
     "breadcrumbs": true,

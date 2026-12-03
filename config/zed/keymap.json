@@ -23,7 +23,7 @@
   {
     "bindings": {
       "cmd-g alt-b": "git::Blame",
-      "cmd-g cmd-o": "editor::OpenPermalinkToLine"
+      "cmd-g cmd-w": "editor::OpenPermalinkToLine"
     },
     "context": "Editor"
   },
@@ -43,6 +43,7 @@
       "space f a": "editor::FindAllReferences",
       "space f n": "editor::FindNextMatch",
       "space f o": "file_finder::Toggle",
+      "space f r": "pane::RevealInProjectPanel",
       "space f s": "workspace::Save",
       "space q a": "pane::CloseAllItems",
       "space q o": "pane::CloseInactiveItems",
@@ -79,9 +80,21 @@
   },
   {
     "bindings": {
-      "ctrl-e": "workspace::ToggleRightDock"
+      "ctrl-e": "project_panel::ToggleFocus"
     },
     "context": "Workspace"
+  },
+  {
+    "bindings": {
+      "ctrl-e": "project_panel::ToggleFocus"
+    },
+    "context": "Editor && vim_mode == normal"
+  },
+  {
+    "bindings": {
+      "ctrl-e": "workspace::ToggleRightDock"
+    },
+    "context": "ProjectPanel && not_editing"
   },
   {
     "bindings": {
