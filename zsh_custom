@@ -125,6 +125,11 @@ alias brave='/Applications/Brave\ Browser.app/Contents/MacOS/Brave\ Browser'
 alias openb='open -na "Brave Browser" --args'
 alias mcp_chrome='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --user-data-dir="/tmp/chrome_dev_profile"'
 alias oo='orca'
+# ow [query] — fzf-pick an Orca workspace (repo/name) and cd into it
+ow() {
+  local root=~/orca/workspaces dir
+  dir=$(fd --type d --exact-depth 2 --base-directory $root --strip-cwd-prefix | fzf --query="$*" --select-1 --exit-0) && cd "$root/$dir"
+}
 alias maestro='/Applications/Keyboard\ Maestro.app/Contents/MacOS/keyboardmaestro'
 alias bundle='nocorrect bundle'
 alias cic='set completion-ignore-case On'   # make tab-completion case-insensitive
