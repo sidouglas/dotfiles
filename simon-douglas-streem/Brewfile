@@ -7,14 +7,21 @@ tap "dotenv-linter/tap"
 tap "eugenmayer/dockersync"
 tap "getantibody/tap"
 tap "grishka/grishka"
+tap "hashicorp/tap"
 tap "heroku/brew"
-tap "krtirtho/apps"
+tap "meta/fb", "https://github.com/meta/homebrew-fb.git"
+tap "semaphoreci/tap"
+tap "stablyai/orca"
 tap "supabase/tap"
 tap "tabbyml/tabby"
+tap "team-spotube/apps", "https://github.com/team-spotube/homebrew-apps.git"
+tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
 # Convert APNG animations into animated GIF format
 brew "apng2gif"
 # Companion library to apr, the Apache Portable Runtime library
 brew "apr-util"
+# Download with resuming and segmented downloading
+brew "aria2"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -39,6 +46,8 @@ brew "chromaprint"
 brew "cloc"
 # Tool for changing code across many languages
 brew "comby"
+# CLI tool for Amazon ECS and AWS Fargate
+brew "copilot", link: false
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # YAML Parser
@@ -75,6 +84,8 @@ brew "git-filter-repo"
 brew "git-ftp"
 # Prevents you from committing sensitive information to a git repo
 brew "git-secrets"
+# High-level command-line interface for Git
+brew "git-town"
 # GNU Transport Layer Security (TLS) Library
 brew "gnutls"
 # GNU Privacy Guard (OpenPGP)
@@ -139,6 +150,8 @@ brew "poppler"
 brew "pdfgrep"
 # General-purpose scripting language
 brew "php@8.2", link: true
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Object-relational database system
@@ -193,6 +206,10 @@ brew "zlib"
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
+# Terraform
+brew "hashicorp/tap/terraform", trusted: true
+# Semaphore 2.0 command line interface.
+brew "semaphoreci/tap/sem", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Browse, search and analyse your past AI coding sessions
@@ -220,18 +237,24 @@ cask "clop"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
 # Tool to compare and synchronise files and folders
-cask "deltawalker"
 # Collaborative team software
 cask "figma"
 # Web browser
 cask "firefox"
+# Offline voice-to-text dictation app with AI enhancement
+cask "fluidvoice"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Humanist sans serif typeface for Latin, Greek and Cyrillic
 cask "font-open-sans"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
-# GIT client
+# Git client
 cask "fork"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
+# Web browser
+cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Open-source video transcoder
@@ -264,8 +287,12 @@ cask "notion"
 cask "notion-calendar"
 # Simple application that will prevent iTunes or Apple Music from launching
 cask "notunes"
+# Open-source software for live streaming and screen recording
+cask "obs"
 # Replacement for Docker Desktop
 cask "orbstack"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca", trusted: true
 # Browser for ambitious developers
 cask "polypane"
 # Quick Look generator for Markdown files
@@ -285,9 +312,10 @@ cask "spotify"
 # System monitor for the menu bar
 cask "stats"
 # Native GUI tool for relational databases
-cask "tableplus"
 # Native database client for many database types
 cask "tablepro"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Unpacks archive files
 cask "the-unarchiver"
 # Utility to change the default backup interval of Time Machine
@@ -299,7 +327,6 @@ cask "visual-studio-code"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
 # Voice-to-text dictation with AI-powered auto-editing
-cask "wispr-flow"
 # Multiplayer code editor
 cask "zed"
 mas "AnyExif", id: 1621435983
@@ -307,9 +334,6 @@ mas "Bitwarden", id: 1352778147
 mas "ColorFolder", id: 1450345160
 mas "Display Maid", id: 450063525
 mas "Focast", id: 1479696191
-mas "GarageBand", id: 682658836
-mas "iMovie", id: 408981434
-mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Okta Verify", id: 490179405
 mas "Pages", id: 361309726
@@ -328,6 +352,7 @@ vscode "bmewburn.vscode-intelephense-client"
 vscode "bradlc.vscode-tailwindcss"
 vscode "castwide.solargraph"
 vscode "cfcluan.project-scopes"
+vscode "dariofuzinato.vue-peek"
 vscode "dbaeumer.vscode-eslint"
 vscode "devsense.composer-php-vscode"
 vscode "devsense.intelli-php-vscode"
@@ -350,6 +375,7 @@ vscode "kamil-now.kamil-now-black-theme"
 vscode "kisstkondoros.vscode-codemetrics"
 vscode "koichisasada.vscode-rdbg"
 vscode "letmaik.git-tree-compare"
+vscode "logoi.project-color"
 vscode "lokalise.i18n-ally"
 vscode "meermustan.replaceconditionally"
 vscode "mehedidracula.php-namespace-resolver"
@@ -384,20 +410,16 @@ vscode "suhelmakkad.shadcn-ui"
 vscode "syler.sass-indented"
 vscode "sysoev.vscode-open-in-github"
 vscode "tamasfe.even-better-toml"
-vscode "toba.vsfire"
 vscode "unifiedjs.vscode-mdx"
 vscode "vitest.explorer"
 vscode "vscodevim.vim"
 vscode "vue.volar"
+vscode "wscats.vue"
 vscode "xdebug.php-debug"
 vscode "yoavbls.pretty-ts-errors"
 vscode "yzhang.markdown-all-in-one"
 vscode "zhihaocui.ts-interface-sorter"
-go "claudio.click/cmd/claudio"
 uv "claude-swap"
-npm "@google/gemini-cli"
 npm "@quasar/cli"
-npm "chokidar"
-npm "frontend"
-npm "plop"
-npm "yarn"
+npm "corepack"
+npm "netlify-cli"

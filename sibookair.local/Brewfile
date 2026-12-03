@@ -230,7 +230,6 @@ cask "copilot-cli"
 # Server and cloud storage browser
 cask "cyberduck"
 # Tool to compare and synchronise files and folders
-cask "deltawalker"
 # Voice and text chat software
 cask "discord"
 # Client for the Dropbox cloud storage service
@@ -337,7 +336,6 @@ cask "webstorm"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
 # Voice-to-text dictation with AI-powered auto-editing
-cask "wispr-flow"
 # Multiplayer code editor
 cask "zed"
 mas "Bitwarden", id: 1352778147
