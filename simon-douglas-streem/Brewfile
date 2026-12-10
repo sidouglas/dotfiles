@@ -236,7 +236,6 @@ cask "claude-code"
 cask "clop"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
-# Tool to compare and synchronise files and folders
 # Collaborative team software
 cask "figma"
 # Web browser
@@ -309,9 +308,6 @@ cask "slack"
 cask "slack-cli"
 # Music streaming service
 cask "spotify"
-# System monitor for the menu bar
-cask "stats"
-# Native GUI tool for relational databases
 # Native database client for many database types
 cask "tablepro"
 # Mesh VPN based on WireGuard
@@ -326,7 +322,6 @@ cask "tuple"
 cask "visual-studio-code"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
-# Voice-to-text dictation with AI-powered auto-editing
 # Multiplayer code editor
 cask "zed"
 mas "AnyExif", id: 1621435983
@@ -334,7 +329,6 @@ mas "Bitwarden", id: 1352778147
 mas "ColorFolder", id: 1450345160
 mas "Display Maid", id: 450063525
 mas "Focast", id: 1479696191
-mas "Numbers", id: 361304891
 mas "Okta Verify", id: 490179405
 mas "Pages", id: 361309726
 mas "Peek", id: 1554235898

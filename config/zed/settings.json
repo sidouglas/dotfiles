@@ -44,6 +44,7 @@
     }
   },
   "git_panel": {
+    "tree_view": true,
     "dock": "right"
   },
   "prettier": {
@@ -169,7 +170,7 @@
   },
   "theme": {
     "mode": "dark",
-    "light": "One Light",
+    "light": "Ayu Light",
     "dark": "One Dark"
   },
   "toolbar": {

@@ -130,6 +130,8 @@ ow() {
   local root=~/orca/workspaces dir
   dir=$(fd --type d --exact-depth 2 --base-directory $root --strip-cwd-prefix | fzf --query="$*" --select-1 --exit-0) && cd "$root/$dir"
 }
+# owtc — remove merged Orca worktrees, setting each PR's Asana points first
+alias owtc='claude "/orca-cleanup-worktrees"'
 alias maestro='/Applications/Keyboard\ Maestro.app/Contents/MacOS/keyboardmaestro'
 alias bundle='nocorrect bundle'
 alias cic='set completion-ignore-case On'   # make tab-completion case-insensitive
