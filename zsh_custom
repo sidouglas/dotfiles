@@ -572,3 +572,18 @@ vt() {
   [[ "$dir" == "/" ]] && { echo "vt: no vitest.config found above $file" >&2; return 1; }
   (builtin cd "$dir" && NODE_ENV=test npx vitest --watch --reporter=default "$file" "$@")
 }
+
+# Run a command with env vars from a Bitwarden secure note: bwrun <note> <command...>
+bwrun() {
+  if (( $# < 2 )); then
+    print -u2 "usage: bwrun <note> <command> [args...]"
+    return 2
+  fi
+  local item="$1" notes; shift
+  if [[ -z "$_BW_KEY" ]]; then
+    typeset -g _BW_KEY
+    _BW_KEY="$(bw unlock --raw)" || { unset _BW_KEY; return 1; }
+  fi
+  notes="$(BW_SESSION="$_BW_KEY" bw get notes "$item")" || { unset _BW_KEY; return 1; }
+  ( set -a; source <(print -r -- "$notes"); set +a; "$@" )
+}
