@@ -573,17 +573,37 @@ vt() {
   (builtin cd "$dir" && NODE_ENV=test npx vitest --watch --reporter=default "$file" "$@")
 }
 
-# Run a command with env vars from a Bitwarden secure note: bwrun <note> <command...>
+# Run a command with env vars from the Bitwarden secure note "dev-tools": bwrun <command...>
+# Note format: one NAME='value' per line; blank lines and # comments are fine.
+# Lines are parsed, never executed; any invalid line stops the command from running.
 bwrun() {
-  if (( $# < 2 )); then
-    print -u2 "usage: bwrun <note> <command> [args...]"
+  if (( $# < 1 )); then
+    print -u2 "usage: bwrun <command> [args...]"
     return 2
   fi
-  local item="$1" notes; shift
+  local item="dev-tools" notes line n=0 bad=0
+  local -a pairs match mbegin mend
+  local MATCH MBEGIN MEND
+  local re="^(export +)?([A-Za-z_][A-Za-z0-9_]*)=(('[^']*'|\\\\')+|\"[^\"\$\`\\\\]*\"|[A-Za-z0-9_./:@%+=,-]+)\$"
   if [[ -z "$_BW_KEY" ]]; then
     typeset -g _BW_KEY
     _BW_KEY="$(bw unlock --raw)" || { unset _BW_KEY; return 1; }
   fi
   notes="$(BW_SESSION="$_BW_KEY" bw get notes "$item")" || { unset _BW_KEY; return 1; }
-  ( set -a; source <(print -r -- "$notes"); set +a; "$@" )
+  while IFS= read -r line; do
+    (( ++n ))
+    line="${line%$'\r'}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -z "$line" || "$line" == '#'* ]] && continue
+    if [[ "$line" =~ $re ]]; then
+      pairs+=("${match[2]}=${(Q)match[3]}")
+    else
+      print -u2 "bwrun: $item line $n is not NAME='value'"  # never print the line itself
+      bad=1
+    fi
+  done <<< "$notes"
+  (( bad )) && return 1
+  (( $#pairs )) || { print -u2 "bwrun: no variables found in $item"; return 1; }
+  ( export "${pairs[@]}"; "$@" )
 }
