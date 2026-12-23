@@ -5,13 +5,16 @@ tap "bbc/audiowaveform", "https://github.com/bbc/homebrew-audiowaveform.git"
 tap "deployhq/tap"
 tap "dotenv-linter/tap"
 tap "eugenmayer/dockersync"
+tap "finnvoor/tools"
 tap "getantibody/tap"
 tap "grishka/grishka"
 tap "heroku/brew"
-tap "krtirtho/apps"
+tap "homebrew/bundle"
+tap "homebrew/services"
 tap "roots/tap"
 tap "supabase/tap"
 tap "tabbyml/tabby"
+tap "team-spotube/apps", "https://github.com/team-spotube/homebrew-apps.git"
 tap "wickenico/wailbrew"
 # Convert APNG animations into animated GIF format
 brew "apng2gif"
@@ -23,6 +26,10 @@ brew "automake"
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
+# YAML Parser
+brew "libyaml"
+# Music library manager and tagger
+brew "beets"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
 # Switch Apache / Valet / CLI configs between PHP versions
@@ -33,16 +40,6 @@ brew "glib"
 brew "lame"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# GNU Transport Layer Security (TLS) Library
-brew "gnutls"
-# OpenType text shaping engine
-brew "harfbuzz"
-# Subtitle renderer for the ASS/SSA subtitle format
-brew "libass"
-# Validating, recursive, caching DNS resolver
-brew "unbound"
-# Secure Reliable Transport
-brew "srt"
 # Core component of the AcoustID project (Audio fingerprinting)
 brew "chromaprint"
 # Libraries to talk to Microsoft SQL Server and Sybase databases
@@ -63,6 +60,8 @@ brew "dnsmasq"
 brew "docker"
 # Isolated development environments using Docker
 brew "docker-compose"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Create thumbnails for your video files
@@ -73,6 +72,8 @@ brew "firebase-cli"
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
+# OpenType text shaping engine
+brew "harfbuzz"
 # Interpreter for PostScript and PDF
 brew "ghostscript"
 # Syntax-highlighting pager for git and diff output
@@ -83,6 +84,8 @@ brew "git-ftp"
 brew "git-secrets"
 # Blazing fast terminal-ui for git written in rust
 brew "gitui"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Open source programming language to build simple/reliable/efficient software
@@ -97,6 +100,8 @@ brew "gpgme"
 brew "graphviz"
 # GNU Ubiquitous Intelligent Language for Extensions
 brew "guile"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
 # Open-source video transcoder available for Linux, Mac, and Windows
 brew "handbrake"
 # Improved top (interactive process viewer)
@@ -109,8 +114,6 @@ brew "imagemagick"
 brew "jq"
 # Library for reading RAW files from digital photo cameras
 brew "libraw"
-# YAML Parser
-brew "libyaml"
 # Access large language models from the command-line
 brew "llm"
 # Clone of ls with colorful output, file type icons, and more
@@ -169,6 +172,8 @@ brew "scrcpy"
 brew "shellcheck"
 # SOund eXchange: universal sound sample translator
 brew "sox"
+# Secure Reliable Transport
+brew "srt"
 # Tool Command Language
 brew "tcl-tk"
 # Programmatically correct mistyped console commands
@@ -179,10 +184,14 @@ brew "topgrade"
 brew "tree"
 # Command-line unarchiving tools supporting multiple formats
 brew "unar"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Internet file retriever
 brew "wget"
+# Tools for the WireGuard secure network tunnel
+brew "wireguard-tools"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
 # General-purpose lossless data-compression library
@@ -191,14 +200,16 @@ brew "zlib"
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
+# The AI coding agent built for the terminal.
+brew "anomalyco/tap/opencode", trusted: true
 # DeployHQ CLI — deploy from your terminal
 brew "deployhq/tap/dhq", trusted: true
+# Metal-powered video upscaling
+brew "finnvoor/tools/fx-upscale", trusted: true
 # Image editing and design software
 cask "affinity"
 # Browse, search and analyse your past AI coding sessions
 cask "agentsview"
-# Enable Windows-like alt-tab
-cask "alt-tab"
 # Android SDK component
 cask "android-platform-tools"
 # Memory training application
@@ -207,12 +218,12 @@ cask "anki"
 cask "anydesk"
 # Application uninstaller
 cask "appcleaner"
+# Installer and updater for the Craft App Suite
+cask "artcraft-launcher"
 # Manage team projects and tasks
 cask "asana"
 # Multi-track audio editor and recorder
 cask "audacity"
-# Design and prototype websites using the Bootstrap framework
-cask "bootstrap-studio"
 # Web browser focusing on privacy
 cask "brave-browser"
 # Open source IDE for exploring and testing APIs
@@ -225,15 +236,16 @@ cask "claude"
 cask "claude-code"
 # Image, video and clipboard optimiser
 cask "clop"
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli"
 # Server and cloud storage browser
 cask "cyberduck"
 # Tool to compare and synchronise files and folders
-# Voice and text chat software
-cask "discord"
+cask "deltawalker"
+# Window peeking utility app
+cask "dockdoor"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 cask "exodus"
 # VPN client for secure and private internet access
 cask "expressvpn"
@@ -241,12 +253,19 @@ cask "expressvpn"
 cask "ferdium"
 # Collaborative team software
 cask "figma"
+# Tool for organising and renaming movies, TV shows, anime or music
+cask "filebot"
 # Web browser
 cask "firefox"
+# Offline voice-to-text dictation app with AI enhancement
+cask "fluidvoice"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Humanist sans serif typeface for Latin, Greek and Cyrillic
 cask "font-open-sans"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
-# GIT client
+# Git client
 cask "fork"
 # Desktop client for GitHub repositories
 cask "github"
@@ -260,8 +279,6 @@ cask "handbrake-app"
 cask "homerow"
 # Free and open-source media player
 cask "iina"
-# Vector graphics editor
-cask "inkscape"
 # Menu bar manager
 cask "jordanbaird-ice"
 # Keyboard customiser
@@ -299,8 +316,9 @@ cask "notunes"
 cask "obs"
 # PDF compression tool
 cask "pdf-squeezer"
-# PDF editing software
 cask "pdfpen"
+# VPN client focusing on security
+cask "protonvpn"
 # Quick Look generator for Markdown files
 cask "qlmarkdown"
 # Control your tools with a few keystrokes
@@ -323,42 +341,38 @@ cask "synology-drive"
 cask "tablepro"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
-# Desktop client for Telegram messenger
-cask "telegram-desktop"
 # Unpacks archive files
 cask "the-unarchiver"
 # Utility to change the default backup interval of Time Machine
 cask "timemachineeditor"
 # Open-source code editor
 cask "visual-studio-code"
-# JavaScript IDE
-cask "webstorm"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
-# Voice-to-text dictation with AI-powered auto-editing
 # Multiplayer code editor
 cask "zed"
-mas "Bitwarden", id: 1352778147
 mas "ColorFolder", id: 1450345160
 mas "CompareMerge2", id: 1459748650
 mas "Exif Editor", id: 1621435983
 mas "Focast", id: 1479696191
+mas "GarageBand", id: 682658836
+mas "Human Japanese Lite", id: 910679636
 mas "iMovie", id: 408981434
-mas "Keynote", id: 361285480
-mas "Kingdom Rush Frontiers+", id: 1579364157
+mas "Keynote", id: 409183694
 mas "mChapters", id: 563131976
 mas "Mini Motorways", id: 1456188526
-mas "Numbers", id: 361304891
+mas "Mosaic", id: 1475100873
+mas "Numbers", id: 409203825
 mas "Okta Verify", id: 490179405
-mas "Pages", id: 361309726
+mas "Pages", id: 409201541
 mas "Peek", id: 1554235898
 mas "QR Capture", id: 1369524274
 mas "Read.md", id: 6760943472
 mas "Texty", id: 1538996043
-mas "UTM", id: 1538878817
 mas "Xcode", id: 497799835
 vscode "ahgood.movetab"
 vscode "alefragnani.bookmarks"
+vscode "antfu.browse-lite"
 vscode "antfu.vite"
 vscode "anthropic.claude-code"
 vscode "artizon.artizon-vscode-surround"
@@ -368,6 +382,7 @@ vscode "bmewburn.vscode-intelephense-client"
 vscode "bradlc.vscode-tailwindcss"
 vscode "castwide.solargraph"
 vscode "cfcluan.project-scopes"
+vscode "dariofuzinato.vue-peek"
 vscode "dbaeumer.vscode-eslint"
 vscode "devsense.composer-php-vscode"
 vscode "devsense.intelli-php-vscode"
@@ -391,6 +406,7 @@ vscode "kisstkondoros.vscode-codemetrics"
 vscode "koichisasada.vscode-rdbg"
 vscode "lennardv.project-colors"
 vscode "letmaik.git-tree-compare"
+vscode "logoi.project-color"
 vscode "lokalise.i18n-ally"
 vscode "meermustan.replaceconditionally"
 vscode "mehedidracula.php-namespace-resolver"
@@ -400,6 +416,9 @@ vscode "mondersky.installation-corrupt-remover"
 vscode "mondersky.tabscolor"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
 vscode "ms-python.vscode-python-envs"
 vscode "mylesmurphy.prettify-ts"
 vscode "nicholashsiang.vscode-react-snippet"
@@ -422,11 +441,11 @@ vscode "suhelmakkad.shadcn-ui"
 vscode "syler.sass-indented"
 vscode "sysoev.vscode-open-in-github"
 vscode "tamasfe.even-better-toml"
-vscode "toba.vsfire"
 vscode "unifiedjs.vscode-mdx"
 vscode "vitest.explorer"
 vscode "vscodevim.vim"
 vscode "vue.volar"
+vscode "wscats.vue"
 vscode "xdebug.php-debug"
 vscode "yoavbls.pretty-ts-errors"
 vscode "yzhang.markdown-all-in-one"

@@ -170,8 +170,8 @@
   },
   "theme": {
     "mode": "dark",
-    "light": "Ayu Light",
-    "dark": "One Dark"
+    "light": "One Dark",
+    "dark": "One Dark Pro Max"
   },
   "toolbar": {
     "breadcrumbs": true,
