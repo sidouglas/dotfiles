@@ -504,6 +504,7 @@ function hist_remove() {
 # pds-mysql — mysql shell in the Pacific Dragons db container.
 # The password lives in the macOS Keychain (service pds-mysql-password), not in this
 # public repo. Passed via MYSQL_PWD so it never shows up in `ps`.
+unalias pds-mysql 2>/dev/null   # pds-mysql used to be an alias; drop it so `reload` can redefine it as a function
 pds-mysql() {
   docker exec -it -e MYSQL_PWD="$(security find-generic-password -a "$USER" -s pds-mysql-password -w)" \
     pacificdragons-v2-db-1 mysql -u pds pacificdragons
