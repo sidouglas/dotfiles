@@ -83,7 +83,7 @@
   # Create and check out a new branch.
   cob = checkout -b
 	# Check out the primary branch (main or master), pull, npm install, then discard package.json/lock changes.
-	com = "!f() { if git show-ref --verify --quiet refs/heads/main; then b=main; else b=master; fi; git checkout \"$b\" && git pull && npm i && git checkout -- package.json package-lock.json; }; f"
+	com = "!f() { if git show-ref --verify --quiet refs/heads/main; then b=main; else b=master; fi; git checkout \"$b\" && git pull && GITHUB_TOKEN=$(env -u GITHUB_TOKEN -u GH_TOKEN gh auth token) npm i && git checkout -- package.json package-lock.json; }; f"
   # Show changes between commits, commit and working tree, etc.
   d = diff
   # Show changes between the staging area (index) and the last commit.
