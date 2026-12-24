@@ -501,6 +501,14 @@ function hist_remove() {
     echo "Lines containing '$search_string' have been removed from ~/.zsh_history"
 }
 
+# pds-mysql — mysql shell in the Pacific Dragons db container.
+# The password lives in the macOS Keychain (service pds-mysql-password), not in this
+# public repo. Passed via MYSQL_PWD so it never shows up in `ps`.
+pds-mysql() {
+  docker exec -it -e MYSQL_PWD="$(security find-generic-password -a "$USER" -s pds-mysql-password -w)" \
+    pacificdragons-v2-db-1 mysql -u pds pacificdragons
+}
+
 # ══════════════════════════════════════════════════════════
 # YouTube / yt-dlp
 # ══════════════════════════════════════════════════════════
