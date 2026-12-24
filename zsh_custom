@@ -502,12 +502,11 @@ function hist_remove() {
 }
 
 # pds-mysql — mysql shell in the Pacific Dragons db container.
-# The password lives in the macOS Keychain (service pds-mysql-password), not in this
-# public repo. Passed via MYSQL_PWD so it never shows up in `ps`.
+# The password comes from the Bitwarden note via bwrun (PDS_MYSQL_PASSWORD), never from
+# this public repo, and goes in as MYSQL_PWD so it stays out of `ps`.
 unalias pds-mysql 2>/dev/null   # pds-mysql used to be an alias; drop it so `reload` can redefine it as a function
 pds-mysql() {
-  docker exec -it -e MYSQL_PWD="$(security find-generic-password -a "$USER" -s pds-mysql-password -w)" \
-    pacificdragons-v2-db-1 mysql -u pds pacificdragons
+  bwrun sh -c 'exec docker exec -it -e MYSQL_PWD="$PDS_MYSQL_PASSWORD" pacificdragons-v2-db-1 mysql -u pds pacificdragons'
 }
 
 # ══════════════════════════════════════════════════════════
@@ -615,4 +614,21 @@ bwrun() {
   (( bad )) && return 1
   (( $#pairs )) || { print -u2 "bwrun: no variables found in $item"; return 1; }
   ( export "${pairs[@]}"; "$@" )
+}
+
+# bwbundle <bundle args> — bundler with the GitHub Packages token from the note:
+# bwbundle install
+bwbundle() {
+  bwrun sh -c 'BUNDLE_RUBYGEMS__PKG__GITHUB__COM="$STREEM_GEMS_TOKEN" exec bundle "$@"' bundle "$@"
+}
+
+# bwsync — `bw sync` then `keychain-seed`, always together: the Keychain is a cache of the
+# Bitwarden note, so syncing without re-seeding leaves stale secrets (and vice versa).
+# Unlocks once and shares the session with both, via the same _BW_KEY cache as bwrun.
+bwsync() {
+  if [[ -z "$_BW_KEY" ]]; then
+    typeset -g _BW_KEY
+    _BW_KEY="$(bw unlock --raw)" || { unset _BW_KEY; return 1; }
+  fi
+  BW_SESSION="$_BW_KEY" bw sync && BW_SESSION="$_BW_KEY" keychain-seed
 }

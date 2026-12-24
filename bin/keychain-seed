@@ -5,18 +5,17 @@
 # Bitwarden is the master copy; the Keychain is a per-machine cache. Run this once
 # on a new Mac, and again on each Mac after rotating a value.
 #
-#   keychain-seed            seed every secret below
+#   keychain-seed            seed every variable in the note
 #   keychain-seed -n         dry run: report what would be written, change nothing
 #
-# The note holds one NAME='value' per line (same format `bwrun` reads). Only the
-# names in SECRETS are touched; anything else in the note is ignored. Values are
-# never printed.
-
-# NAME in the note → Keychain service name (-s) the shell reads it back from
-typeset -A SECRETS=(
-  STREEM_GEMS_TOKEN   streem-gems-token       # BUNDLE_RUBYGEMS__PKG__GITHUB__COM / npm()
-  PDS_MYSQL_PASSWORD  pds-mysql-password      # pds-mysql
-)
+# The note holds one NAME='value' per line (same format `bwrun` reads). Every one is
+# written to the Keychain under a service name derived from NAME: lowercased, with _
+# turned into -  (SLACK_TOKEN -> slack-token). Read one back with:
+#
+#   security find-generic-password -a "$USER" -s slack-token -w
+#
+# Entries removed from the note are NOT removed from the Keychain. Values are never
+# printed.
 
 ITEM="dev-tools"
 dry=0
@@ -37,20 +36,18 @@ while IFS= read -r line; do
   [[ $line == [A-Za-z_]*=* ]] || continue
   name=${line%%=*}
   val=${line#*=}
-  [[ -n ${SECRETS[$name]} ]] && found[$name]=${(Q)val}  # strip the surrounding quotes
+  found[$name]=${(Q)val}                                # strip the surrounding quotes
 done <<< "$notes"
 
-rc=0
-for name in ${(ko)SECRETS}; do
-  svc=${SECRETS[$name]}
-  if [[ -z ${found[$name]} ]]; then
-    print -u2 "  missing  $name   (add $name='...' to the $ITEM note)"
-    rc=1
-  elif (( dry )); then
+(( $#found )) || { print -u2 "keychain-seed: no NAME='value' lines in $ITEM"; exit 1 }
+
+for name in ${(ko)found}; do
+  svc=${(L)name//_/-}
+  if (( dry )); then
     print "  would write  $svc"
   else
     security add-generic-password -U -a "$USER" -s "$svc" -w "${found[$name]}" \
-      && print "  wrote  $svc"
+      && print "  wrote  $svc" || rc=1
   fi
 done
-exit $rc
+exit ${rc:-0}
