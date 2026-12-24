@@ -1,0 +1,56 @@
+#!/usr/bin/env zsh
+# keychain-seed — copy secrets from the Bitwarden note "dev-tools" into the macOS
+# Keychain, so shell startup can read them instantly (no `bw unlock` per terminal).
+#
+# Bitwarden is the master copy; the Keychain is a per-machine cache. Run this once
+# on a new Mac, and again on each Mac after rotating a value.
+#
+#   keychain-seed            seed every secret below
+#   keychain-seed -n         dry run: report what would be written, change nothing
+#
+# The note holds one NAME='value' per line (same format `bwrun` reads). Only the
+# names in SECRETS are touched; anything else in the note is ignored. Values are
+# never printed.
+
+# NAME in the note → Keychain service name (-s) the shell reads it back from
+typeset -A SECRETS=(
+  STREEM_GEMS_TOKEN   streem-gems-token       # BUNDLE_RUBYGEMS__PKG__GITHUB__COM / npm()
+  PDS_MYSQL_PASSWORD  pds-mysql-password      # pds-mysql
+)
+
+ITEM="dev-tools"
+dry=0
+[[ $1 == -n ]] && dry=1
+
+command -v bw >/dev/null || { print -u2 "keychain-seed: bw (Bitwarden CLI) not installed"; exit 1 }
+
+key=${BW_SESSION:-$(bw unlock --raw)} || exit 1
+notes=$(BW_SESSION=$key bw get notes "$ITEM") || { print -u2 "keychain-seed: no note named $ITEM"; exit 1 }
+
+typeset -A found
+local line name val
+while IFS= read -r line; do
+  line=${line%$'\r'}
+  line=${line#"${line%%[![:space:]]*}"}                 # trim leading space
+  [[ -z $line || $line == '#'* ]] && continue
+  line=${line#export }
+  [[ $line == [A-Za-z_]*=* ]] || continue
+  name=${line%%=*}
+  val=${line#*=}
+  [[ -n ${SECRETS[$name]} ]] && found[$name]=${(Q)val}  # strip the surrounding quotes
+done <<< "$notes"
+
+rc=0
+for name in ${(ko)SECRETS}; do
+  svc=${SECRETS[$name]}
+  if [[ -z ${found[$name]} ]]; then
+    print -u2 "  missing  $name   (add $name='...' to the $ITEM note)"
+    rc=1
+  elif (( dry )); then
+    print "  would write  $svc"
+  else
+    security add-generic-password -U -a "$USER" -s "$svc" -w "${found[$name]}" \
+      && print "  wrote  $svc"
+  fi
+done
+exit $rc
