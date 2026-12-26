@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tab-prefix: insert text into the current wezterm tab title, after the streem slot
+# tab-prefix: insert text into the current terminal tab title, after the streem slot
 # dot but ahead of whatever the title already says -- so the colour stays leftmost
 # and readable while the tab picks up a label for what you're actually doing.
 #
@@ -39,14 +39,12 @@ trim() {
 
 text="$(trim "$*")"
 
-if [ -z "${WEZTERM_PANE:-}" ]; then
-  echo "tab-prefix: not inside wezterm (no \$WEZTERM_PANE)" >&2
+if ! "$here/term-tab" check; then
+  echo "tab-prefix: not inside wezterm or Ghostty" >&2
   exit 1
 fi
 
-title="$(wezterm cli list --format json |
-  jq -r --arg p "$WEZTERM_PANE" '.[] | select((.pane_id|tostring) == $p) | .tab_title' |
-  head -n 1)"
+title="$("$here/term-tab" get)"
 
 # Split the title into the leading dot (if any) and the rest. The dot need not be the
 # slot we're standing in -- a tab cd'd across slots still shows the dot it was named
@@ -80,4 +78,4 @@ esac
 new="$(trim "${dot:+$dot }$text${rest:+ $rest}")"
 [ "$new" = "$title" ] && exit 0
 
-wezterm cli set-tab-title --pane-id "$WEZTERM_PANE" "$new"
+"$here/term-tab" set "$new"

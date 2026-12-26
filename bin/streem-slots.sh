@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The streem workspace slots -- colour-coded parallel clones of the same repos,
-# one wezterm tab each. Single source of truth for the colour/dot/path mapping:
-# sourced by bin/wt-pr (colour -> path) and bin/tab-title (path -> dot), and by
+# one terminal tab each. Single source of truth for the colour/dot/path mapping:
+# sourced by bin/tt-pr (colour -> path) and bin/tab-title (path -> dot), and by
 # zsh_custom, whose precmd hook needs the repo roots.
 #
 # Sourced by both bash and zsh, so stick to syntax the two parse identically --

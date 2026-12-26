@@ -158,8 +158,9 @@ alias reload="source ~/.zshrc"              # reload the shell
 alias show_options='shopt'                  # display shell option settings
 alias si="ioreg -l -w 0 | grep SecureInput"
 alias spotifyfix='brew uninstall --cask spotify && brew cleanup && launchctl remove com.spotify.client.startuphelper && brew install --cask spotify'
-alias tab="wezterm cli set-tab-title"
+alias tab="term-tab set"
 alias wez="code ~/.wezterm.lua"
+alias ghost="code ~/.dotfiles/config/ghostty/config"
 alias zshrc="code ~/.dotfiles/zshrc"
 alias xx="exit; exit"                       # exit shell
 alias lh='fc -RI; echo "loaded and showing..."; history;'  # load history into shell
@@ -273,7 +274,7 @@ sb() {
 }
 
 # ══════════════════════════════════════════════════════════
-# wezterm tab titles — a colour dot per streem slot
+# terminal tab titles — a colour dot per streem slot
 # ══════════════════════════════════════════════════════════
 # Titles the tab "🟢 19315" (the branch's PR) or "🟢 feat/foo" (no PR) whenever the
 # shell is sitting in one of the slot repos. bin/tab-title does the work and won't
@@ -283,7 +284,7 @@ source "$HOME/.dotfiles/bin/streem-slots.sh"
 
 typeset -g _tabtitle_last=''
 _tabtitle_hook() {
-  [[ -n $WEZTERM_PANE ]] || return 0
+  [[ -n $WEZTERM_PANE || $TERM_PROGRAM == ghostty ]] || return 0
 
   local entry slot_root root=''
   for entry in "${STREEM_SLOTS[@]}"; do
@@ -309,7 +310,7 @@ _tabtitle_hook() {
 }
 add-zsh-hook precmd _tabtitle_hook
 
-alias retab='wt-tab'              # back to the default title, discarding a hand-set one
+alias retab='tt-tab'              # back to the default title, discarding a hand-set one
 alias prefix='tab-prefix'         # label the tab after the dot: prefix "VPAT 292"
                                   # bare `prefix` just puts the slot's dot back in front
 alias suffix='tab-suffix'         # label the tab on the end instead: suffix "rebasing"

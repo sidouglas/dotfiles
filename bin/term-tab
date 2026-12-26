@@ -1,0 +1,172 @@
+#!/usr/bin/env bash
+# term-tab: the one place that knows how to drive the terminal we're running in, so
+# the tab scripts work the same in wezterm and Ghostty.
+#
+# Usage:
+#   term-tab check                 exit 0 if we're in a terminal we can drive
+#   term-tab get                   print the tab's hand-set title (empty if none)
+#   term-tab set <title>           set it; an empty title hands naming back to the terminal
+#   term-tab layout <dir> <title>  new titled tab: half left, two quarters stacked right
+#   term-tab close-pane            close the pane we're running in
+#
+# wezterm is driven by its cli, Ghostty (1.4+) by AppleScript. Ghostty's
+# $GHOSTTY_SURFACE_ID isn't the id AppleScript uses, so panes are matched by tty.
+
+set -euo pipefail
+
+usage() {
+  echo "usage: $(basename "$0") check | get | set <title> | layout <dir> <title> | close-pane" >&2
+  exit 2
+}
+
+# TERM_PROGRAM goes first: WEZTERM_PANE can be inherited by a Ghostty started from
+# wezterm. Over ssh it describes the machine at the other end, which we can't drive.
+terminal=""
+if [ "${TERM_PROGRAM:-}" = ghostty ]; then
+  if [ -z "${SSH_CONNECTION:-}" ]; then terminal=ghostty; fi
+elif [ -n "${WEZTERM_PANE:-}" ]; then
+  terminal=wezterm
+fi
+
+need_terminal() {
+  [ -n "$terminal" ] && return 0
+  echo "term-tab: not inside wezterm or Ghostty" >&2
+  exit 1
+}
+
+# our_tty -> /dev/ttysNNN. Walks up the parents, because a tool such as Claude Code
+# may run us detached from the terminal it is itself attached to.
+our_tty() {
+  local pid=$$ t
+  while [ "${pid:-0}" -gt 1 ]; do
+    t="$(ps -o tty= -p "$pid" | tr -d ' ')"
+    case "$t" in
+      ""|"?"*) pid="$(ps -o ppid= -p "$pid" | tr -d ' ')" ;;
+      *) printf '/dev/%s\n' "$t"; return 0 ;;
+    esac
+  done
+  echo "term-tab: can't tell which terminal this is running in" >&2
+  return 1
+}
+
+# ghostty_tab <get|set|close> [title]
+ghostty_tab() {
+  local tty
+  tty="$(our_tty)" || exit 1
+  osascript - "$tty" "$1" "${2:-}" <<'APPLESCRIPT'
+on run argv
+  set {ourTTY, verb, newTitle} to argv
+  tell application "Ghostty"
+    repeat with w in windows
+      repeat with t in tabs of w
+        repeat with p in terminals of t
+          if (tty of p) is ourTTY then
+            if verb is "get" then return name override of t
+            if verb is "set" then set name override of t to newTitle
+            if verb is "close" then close p
+            return
+          end if
+        end repeat
+      end repeat
+    end repeat
+  end tell
+  error "no Ghostty tab found for " & ourTTY
+end run
+APPLESCRIPT
+}
+
+# The new pane is found by comparing terminal ids: a window's own id changes when it
+# gains a second tab, which breaks the reference `new tab` returns.
+ghostty_layout() {
+  osascript - "$1" "$2" <<'APPLESCRIPT' >/dev/null
+on run argv
+  set {dir, newTitle} to argv
+  tell application "Ghostty"
+    set oldIds to id of every terminal
+    set cfg to new surface configuration
+    set initial working directory of cfg to dir
+    new tab in front window with configuration cfg
+    set leftId to ""
+    repeat 50 times
+      set nowIds to id of every terminal
+      repeat with i in nowIds
+        if oldIds does not contain (contents of i) then set leftId to contents of i
+      end repeat
+      if leftId is not "" then exit repeat
+      delay 0.1
+    end repeat
+    if leftId is "" then error "the new Ghostty tab didn't appear"
+    repeat with w in windows
+      repeat with t in tabs of w
+        if (id of every terminal of t) contains leftId then set name override of t to newTitle
+      end repeat
+    end repeat
+    set rightTop to split (terminal id leftId) direction right with configuration cfg
+    set rightId to id of rightTop
+    split (terminal id rightId) direction down with configuration cfg
+  end tell
+end run
+APPLESCRIPT
+}
+
+wezterm_layout() {
+  local left tab_id right_top
+  command -v wezterm >/dev/null || { echo "wezterm not on PATH" >&2; exit 1; }
+  left=$(wezterm cli spawn --cwd "$1")
+  tab_id=$(wezterm cli list | awk -v p="$left" '$3==p {print $2; exit}')
+  [ -n "$tab_id" ] || { echo "could not resolve tab id for pane $left" >&2; exit 1; }
+  wezterm cli set-tab-title --tab-id "$tab_id" "$2"
+  right_top=$(wezterm cli split-pane --pane-id "$left" --cwd "$1" --right --percent 50)
+  wezterm cli split-pane --pane-id "$right_top" --cwd "$1" --bottom --percent 50 >/dev/null
+  wezterm cli activate-tab --tab-id "$tab_id"
+}
+
+[ $# -ge 1 ] || usage
+verb="$1"
+shift
+
+case "$verb" in
+  check)
+    [ $# -eq 0 ] || usage
+    [ -n "$terminal" ]
+    ;;
+  get)
+    [ $# -eq 0 ] || usage
+    need_terminal
+    if [ "$terminal" = ghostty ]; then
+      ghostty_tab get
+    else
+      wezterm cli list --format json |
+        jq -r --arg p "$WEZTERM_PANE" '.[] | select((.pane_id|tostring) == $p) | .tab_title' |
+        head -n 1
+    fi
+    ;;
+  set)
+    [ $# -eq 1 ] || usage
+    need_terminal
+    if [ "$terminal" = ghostty ]; then
+      ghostty_tab set "$1" >/dev/null
+    else
+      wezterm cli set-tab-title --pane-id "$WEZTERM_PANE" "$1"
+    fi
+    ;;
+  layout)
+    [ $# -eq 2 ] || usage
+    # From anywhere else (VS Code's terminal, say) this still opens in wezterm.
+    if [ "$terminal" = ghostty ]; then
+      ghostty_layout "$1" "$2"
+    else
+      wezterm_layout "$1" "$2"
+    fi
+    ;;
+  close-pane)
+    [ $# -eq 0 ] || usage
+    need_terminal
+    if [ "$terminal" = ghostty ]; then
+      ghostty_tab close >/dev/null
+    else
+      wezterm cli kill-pane --pane-id "$WEZTERM_PANE" >/dev/null 2>&1
+    fi
+    ;;
+  *) usage ;;
+esac

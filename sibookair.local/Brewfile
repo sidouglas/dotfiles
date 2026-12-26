@@ -267,6 +267,8 @@ cask "font-open-sans"
 cask "font-symbols-only-nerd-font"
 # Git client
 cask "fork"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Desktop client for GitHub repositories
 cask "github"
 # Web browser
