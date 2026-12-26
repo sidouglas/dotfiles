@@ -30,6 +30,8 @@ brew "bat"
 brew "libyaml"
 # Music library manager and tagger
 brew "beets"
+# Secure and free password manager for all of your devices
+brew "bitwarden-cli"
 # Get/set bluetooth power and discoverable state
 brew "blueutil"
 # Switch Apache / Valet / CLI configs between PHP versions
@@ -454,6 +456,3 @@ vscode "yzhang.markdown-all-in-one"
 vscode "zhihaocui.ts-interface-sorter"
 go "claudio.click/cmd/claudio"
 uv "claude-swap"
-npm "@streemau/eslint-config-streem"
-npm "nativefier"
-npm "netlify-cli"
