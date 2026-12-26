@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# wt-tab: put the current wezterm tab title back to the default -- the streem slot's
+# wt-tab: put the current terminal tab title back to the default -- the streem slot's
 # colour dot followed by the PR number for the checked-out branch, or the branch name
 # when there's no open PR. Any hand-set title, and any label added by `prefix`, is
 # thrown away.
 #
 #   🟢 VPAT 292 19378   wt-tab  →  🟢 19378
 #   VPAT 292            wt-tab  →  🟢 19378
-#   anything            wt-tab  →  (cleared, outside a slot: wezterm names the tab)
+#   anything            wt-tab  →  (cleared, outside a slot: the terminal names the tab)
 #
 # Outside a slot repo there is no title of ours to restore, so the tab is handed back
-# to wezterm, which titles it after the running program again.
+# to the terminal, which titles it after the running program again.
 #
 # Usage: wt-tab [dir]
 #   dir defaults to $PWD.
@@ -38,8 +38,8 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-if [ -z "${WEZTERM_PANE:-}" ]; then
-  echo "wt-tab: not inside wezterm (no \$WEZTERM_PANE)" >&2
+if ! "$here/term-tab" check; then
+  echo "wt-tab: not inside wezterm or Ghostty" >&2
   exit 1
 fi
 
@@ -55,5 +55,5 @@ if streem_slot_by_path "$resolved" >/dev/null; then
   exec "$here/tab-title" --force "$resolved"
 fi
 
-# An empty title takes the tab off manual naming, back to wezterm's own.
-wezterm cli set-tab-title --pane-id "$WEZTERM_PANE" ""
+# An empty title takes the tab off manual naming, back to the terminal's own.
+"$here/term-tab" set ""

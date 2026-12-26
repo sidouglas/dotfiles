@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tab-suffix: append text to the end of the current wezterm tab title, leaving the
+# tab-suffix: append text to the end of the current terminal tab title, leaving the
 # streem slot dot and whatever the title already says untouched -- the mirror of
 # bin/tab-prefix, for a label that reads better after the PR number than before it.
 #
@@ -20,6 +20,8 @@
 
 set -euo pipefail
 
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # trim <string> -> the string without leading or trailing spaces
 trim() {
   local s="$1"
@@ -34,14 +36,12 @@ if [ -z "$text" ]; then
   exit 2
 fi
 
-if [ -z "${WEZTERM_PANE:-}" ]; then
-  echo "tab-suffix: not inside wezterm (no \$WEZTERM_PANE)" >&2
+if ! "$here/term-tab" check; then
+  echo "tab-suffix: not inside wezterm or Ghostty" >&2
   exit 1
 fi
 
-title="$(wezterm cli list --format json |
-  jq -r --arg p "$WEZTERM_PANE" '.[] | select((.pane_id|tostring) == $p) | .tab_title' |
-  head -n 1)"
+title="$("$here/term-tab" get)"
 title="$(trim "$title")"
 
 # Nothing to split here: appending doesn't care where the dot is, only that the text
@@ -53,4 +53,4 @@ esac
 new="$(trim "${title:+$title }$text")"
 [ "$new" = "$title" ] && exit 0
 
-wezterm cli set-tab-title --pane-id "$WEZTERM_PANE" "$new"
+"$here/term-tab" set "$new"

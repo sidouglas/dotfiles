@@ -21,6 +21,9 @@
       glob: true
       create: true
       path: config/zed
+    ~/.config/ghostty/config:
+      create: true
+      path: config/ghostty/config
     ~/.config/karabiner:
       glob: true
       create: true

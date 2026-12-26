@@ -1,0 +1,21 @@
+# Ghostty -- the counterpart of ../../wezterm.lua. Reload with cmd+shift+,
+# All options: ghostty +show-config --default --docs
+
+theme = TokyoNight Night
+
+# Bring back windows, tabs, splits, folders and tab titles after quitting.
+window-save-state = always
+
+# Same keys as wezterm. Ghostty has no pane picker, so ctrl+shift+h steps to the
+# previous split instead; cmd+opt+arrows moves by direction.
+keybind = ctrl+shift+l=new_split:right
+keybind = ctrl+shift+j=new_split:down
+keybind = ctrl+shift+h=goto_split:previous
+keybind = shift+enter=text:\x1b\r
+
+# Links: cmd-click at a prompt, cmd+shift-click inside anything that grabs the mouse
+# (Claude Code, vim, lazygit). Only full URLs match -- link rules can't be customised,
+# so a bare localhost:3000 needs its http://.
+
+# Remote hosts rarely know xterm-ghostty; install the terminfo or fall back.
+shell-integration-features = ssh-env,ssh-terminfo
