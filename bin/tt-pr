@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# wt-pr: create a terminal tab with a 3-pane layout (half left, two quarters stacked right),
+# tt-pr: create a terminal tab with a 3-pane layout (half left, two quarters stacked right),
 # titled with a colour emoji and an optional PR number and/or label.
 #
-# Usage: wt-pr <green|yellow|red|blue|purple> [pr-number] [label]
-#   wt-pr yellow              -> 🟡 <current-branch>
-#   wt-pr yellow 12345        -> 🟡 12345           (checks out PR 12345)
-#   wt-pr yellow "foo bar"    -> 🟡 foo bar         (current branch)
-#   wt-pr yellow 12345 "foo bar" -> 🟡 12345: foo bar (checks out PR 12345)
+# Usage: tt-pr <green|yellow|red|blue|purple> [pr-number] [label]
+#   tt-pr yellow              -> 🟡 <current-branch>
+#   tt-pr yellow 12345        -> 🟡 12345           (checks out PR 12345)
+#   tt-pr yellow "foo bar"    -> 🟡 foo bar         (current branch)
+#   tt-pr yellow 12345 "foo bar" -> 🟡 12345: foo bar (checks out PR 12345)
 
 set -euo pipefail
 
